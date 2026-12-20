@@ -56,8 +56,12 @@ button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid #c9bda6;b
 .trow{display:grid;grid-template-columns:1fr 1fr 1fr 58px;gap:8px;align-items:center;padding:9px 0;border-top:1px solid #e9dfcb;font-size:15px}
 .trow .tt{grid-column:1/-1;font-size:16px}.trow .tc{text-align:center}.trow>span{text-align:center}
 .trow.h{font-size:12.5px;font-weight:800;color:#706873;border:0;padding:4px 0 0;position:sticky;top:0;background:#fff;z-index:2}
-.trow input{width:100%;font-size:21px;font-weight:800;border:2px solid #706873;border-radius:9px;padding:7px 4px;text-align:center;background:#fff;color:#173f42}
-.trow input::placeholder{color:#b8aeb9;font-weight:600}
+.ora-c{display:inline-flex;align-items:center;gap:8px}
+input.to{font-size:17px;font-weight:800;border:2px solid #b8aeb9;border-radius:8px;padding:4px 6px;color:#706873;background:#fff}
+input.to.vera{border-color:#1d6b3a;color:#1d6b3a;background:#eef7f0}input.to.grande{font-size:20px}
+.ora-l{font-size:13px;font-weight:700}
+.trow input.ti{width:100%;font-size:21px;font-weight:800;border:2px solid #706873;border-radius:9px;padding:7px 4px;text-align:center;background:#fff;color:#173f42}
+.trow input.ti::placeholder{color:#b8aeb9;font-weight:600}
 @media (max-width:640px){.tri{grid-template-columns:1fr}.done{grid-template-columns:26px 1fr 50px 58px 58px 66px;font-size:14px}.st input{font-size:28px}}
 </style>
 </head><body>
@@ -183,10 +187,52 @@ function partenza(pi,R){
   if(fo&&fo.v&&Number(fo.t)>(Number(pi.partenzaT)||0))return {iso:String(fo.v),dalIpad:true};
   return {iso:(pi.data||'')+'T'+(pi.ora||'06:20'),dalIpad:false};
 }
+/* ora VERA di un passaggio (HH:MM), se scritta qui o sul computer */
+function valoreOra(pi,R,i){
+  const row=pi.passi[i]; if(!row)return '';
+  const pcv=String(row.ora||'').trim(), mioPC=row.fonte&&row.fonte.oraReale==='pc'&&pcv!=='';
+  if(mioPC)return pcv;
+  const fo=R.passi&&R.passi[row.rid]&&R.passi[row.rid].o;
+  if(fo)return String(fo.v||'').trim();
+  return pcv;
+}
+/* ora del passaggio: quella vera se c'e', altrimenti la prevista (dall'ultima ora vera + i minuti) */
 function oraPrevista(pi,R,i){
-  const p=partenza(pi,R), d=new Date(p.iso.length>=16?p.iso:(p.iso.slice(0,10)+'T06:20'));
-  if(isNaN(d))return null; let m=0; for(let j=0;j<=i;j++)m+=num(pi.passi[j].min)||0;
-  return new Date(d.getTime()+m*60000);
+  const p=partenza(pi,R); let t=new Date(p.iso.length>=16?p.iso:(p.iso.slice(0,10)+'T06:20'));
+  if(isNaN(t))return null;
+  for(let j=0;j<=i;j++){ const re=valoreOra(pi,R,j);
+    if(/^\d\d:\d\d$/.test(re)){ const c=new Date(t); c.setHours(Number(re.slice(0,2)),Number(re.slice(3,5)),0,0);
+      if(c.getTime()<t.getTime()-12*3600000)c.setDate(c.getDate()+1);
+      else if(c.getTime()>t.getTime()+12*3600000)c.setDate(c.getDate()-1);
+      t=c; }
+    else t=new Date(t.getTime()+(num(pi.passi[j].min)||0)*60000); }
+  return t;
+}
+function campoOra(pi,R,c,grande){
+  const o=oraPrevista(pi,R,c.i), vera=/^\d\d:\d\d$/.test(valoreOra(pi,R,c.i));
+  return `<span class="ora-c"><input type="time" class="to${vera?' vera':''}${grande?' grande':''}" data-rid="${c.row.rid}" data-i="${c.i}" value="${o?oraDi(o):''}" onblur="scriviOra(this)"><span class="ora-l ${vera?'ok':'mut'}">${vera?'✓ ora vera':'prevista'}</span></span>`;
+}
+function scriviOra(el){
+  if(el.value===el.defaultValue||!/^\d\d:\d\d$/.test(el.value))return;
+  const i=Number(el.dataset.i), rid=el.dataset.rid;
+  metti(['passi',rid,'o'],el.value,true);
+  if(i===0){ const pi=(elenco.find(p=>p.id===aperto)||{}).piano; const p=partenza(pi,rilTot(aperto)); metti(['partenza'],p.iso.slice(0,10)+'T'+el.value,true); }
+  aggiornaOre();
+}
+/* rimette le ore di tutte le righe senza ridisegnare (il cursore resta dov'e') */
+function aggiornaOre(){
+  const pi=(elenco.find(p=>p.id===aperto)||{}).piano; if(!pi)return; const R=rilTot(aperto);
+  document.querySelectorAll('input.to').forEach(x=>{ const i=Number(x.dataset.i), o=oraPrevista(pi,R,i), vera=/^\d\d:\d\d$/.test(valoreOra(pi,R,i));
+    if(x!==document.activeElement&&o){ x.value=oraDi(o); x.defaultValue=x.value; }
+    x.classList.toggle('vera',vera); const l=x.nextElementSibling; if(l){ l.textContent=vera?'✓ ora vera':'prevista'; l.className='ora-l '+(vera?'ok':'mut'); } });
+  setTimeout(()=>{ const a=document.activeElement; if(!(a&&a.tagName==='INPUT'))disegna(); },900);
+}
+/* dal vivo: il primo numero scritto in un passaggio segna anche l'ora vera (adesso) */
+function segnaOraAdesso(pi,R,c){
+  if(!c||isRetro(pi,R)||rivedi!=null)return;
+  if(/^\d\d:\d\d$/.test(valoreOra(pi,R,c.i)))return;
+  if(c.pm!=null||c.lm!=null&&c.i>0||c.dm!=null)return;
+  metti(['passi',c.row.rid,'o'],oraDi(new Date()),true);
 }
 function oggiISO(){ return adessoISO().slice(0,10); }
 /* piede di un giorno passato: si stanno solo riportando i dati (niente conto alla rovescia, niente partenza automatica) */
@@ -298,7 +344,7 @@ function tabellaPassi(pi,R,cc){
     else if(c.sc){ a=ti(c,'p',c.pm,c.prima!=null?f1(c.prima):'°C'); }
     else if(!(c.tab>0)){ d=ti(c,'d',c.dm,'°C'); }
     else { a=ti(c,'p',c.pm,c.prima!=null?f1(c.prima):'°C'); b=ti(c,'l',c.lm,c.sug!=null?f1(c.sug):''); d=ti(c,'d',c.dm,c.calc!=null?f1(c.calc):'°C'); }
-    return `<div class="trow"><div class="tt"><b>${c.i+1} · ${esc(c.row.fase)}</b>${c.pct&&c.i>0&&!c.sc?' '+f1(c.pct,0)+' %':''}${c.sc?' nella '+esc(pi.vasca):''} <span class="mut">· ore ${o?oraDi(o):''}</span></div><span>${a}</span><span>${b}</span><span>${d}</span><span id="calo-${c.i}" class="tc">${testoCalo(c)}</span></div>`; }).join('');
+    return `<div class="trow"><div class="tt"><b>${c.i+1} · ${esc(c.row.fase)}</b>${c.pct&&c.i>0&&!c.sc?' '+f1(c.pct,0)+' %':''}${c.sc?' nella '+esc(pi.vasca):''} </div><div class="tt" style="margin-top:-4px">${campoOra(pi,R,c,false)}</div><span>${a}</span><span>${b}</span><span>${d}</span><span id="calo-${c.i}" class="tc">${testoCalo(c)}</span></div>`; }).join('');
   return `<div class="box cur"><div class="lbl" style="cursor:default"><span>Passaggi — scrivi i numeri del foglio</span></div>
     <div class="trow h"><span>PRIMA °C</span><span>LITRI</span><span>DOPO °C</span><span class="tc">CALO</span></div>${righe}
     <div class="sug mut">In grigio i valori calcolati: se la casella resta vuota uso quelli. Il tasto ↵ passa alla casella dopo.</div></div>`;
@@ -320,7 +366,7 @@ function cartaPasso(pi,R,cc,c){
   const i=c.i, o=oraPrevista(pi,R,i), rid=c.row.rid, corr=rivedi!=null;
   const nx=cc.find(x=>!x.fatto&&x.i>i);
   const tit=`<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap"><h2>${i+1} · ${esc(c.row.fase)}</h2>
-    <span class="mut">passaggio ${i+1} di ${cc.length}${c.pct&&i>0&&!c.sc?' · '+f1(c.pct,0)+' % del volume':''}${o?' · ora prevista <b>'+oraDi(o)+'</b>':''}</span></div>${c.row.op?'<div class="mut" style="margin-top:2px">'+esc(c.row.op)+'</div>':''}`;
+    <span class="mut">passaggio ${i+1} di ${cc.length}${c.pct&&i>0&&!c.sc?' · '+f1(c.pct,0)+' % del volume':''}</span></div><div style="margin-top:6px">${campoOra(pi,R,c,true)}</div>${c.row.op?'<div class="mut" style="margin-top:2px">'+esc(c.row.op)+'</div>':''}`;
   const inp=(k,v,ph)=>`<input inputmode="decimal" value="${v!=null?f1(v,k==='l'?1:1):''}" placeholder="${esc(ph||'')}" onchange="scriviValore('${rid}','${k}',this.value)">`;
   let corpo='';
   if(i===0){
@@ -388,9 +434,10 @@ function scriviValore(rid,k,v){
   /* scrivi il DOPO senza aver premuto «aggiunto»: segno i litri che vedevi */
   if(k==='d'&&c&&c.i>0&&!c.sc&&c.lm==null&&c.sug!=null&&s!=='')metti(['passi',rid,'l'],f1(c.sug).replace(',','.'),true);
   if(!R.partenza&&!cc.some(x=>x.fatto)&&!isRetro(pi,R))metti(['partenza'],adessoISO(),true);
+  if(s!=='')segnaOraAdesso(pi,R,c);
   metti(['passi',rid,k],s);
 }
-function aggiunto(rid,l){ sbloccaSuono(); metti(['passi',rid,'l'],String(l)); }
+function aggiunto(rid,l){ sbloccaSuono(); const pi=(elenco.find(p=>p.id===aperto)||{}).piano, R=rilTot(aperto), c=calcola(pi,R).find(x=>x.row.rid===rid); segnaOraAdesso(pi,R,c); metti(['passi',rid,'l'],String(l)); }
 function avanti(rid,i,acqua){
   const R=rilTot(aperto), fo=R.passi&&R.passi[rid];
   if(!(fo&&fo.l))metti(['passi',rid,'l'],String(acqua),true);
