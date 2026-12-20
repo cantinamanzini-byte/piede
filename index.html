@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="it"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Piede">
+<meta name="theme-color" content="#173f42">
+<title>Piede · Cantina Corte Manzini</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#f5f1e8;color:#28242a;font-size:17px;padding:12px 12px 90px;padding-top:max(12px,env(safe-area-inset-top))}
+.top{background:#173f42;color:#fff;border-radius:14px;padding:12px 14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.top h1{font-size:22px;margin:0;line-height:1.15}.top .s{font-size:14px;opacity:.88}
+.top button{background:#ffffff22;color:#fff;border:1px solid #ffffff55}
+.pill{margin-left:auto;background:#e6a23c;color:#28242a;font-weight:800;border-radius:14px;padding:6px 12px;font-size:14px;text-align:center}
+.pill select{font-size:15px;font-weight:800;border:0;background:transparent;color:#28242a}
+.box{background:#fffaf0;border:1px solid #d6cab3;border-radius:14px;padding:12px 14px;margin-top:10px}
+.lbl{font-size:13px;font-weight:800;letter-spacing:.03em;color:#706873;text-transform:uppercase;display:flex;justify-content:space-between;align-items:center;cursor:pointer;user-select:none}
+.lbl .fr{font-size:18px}
+.mut{color:#706873}.ok{color:#1d6b3a}.warn{color:#b35c00}.bad{color:#a11d33}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid #c9bda6;background:#fff;padding:9px 14px;font-weight:700;color:#28242a}
+.btn{display:block;width:100%;text-align:center;border-radius:12px;padding:14px;font-weight:900;font-size:18px;margin-top:8px;background:#173f42;color:#fff;border:0}
+.btn.g{background:#e9dfcb;color:#28242a}.btn.r{background:#7b274b}
+.pes{display:grid;grid-template-columns:1fr auto 44px;gap:8px 12px;align-items:center;margin-top:6px}
+.chk{width:40px;height:40px;border:2px solid #173f42;border-radius:9px;display:grid;place-items:center;font-size:24px;font-weight:900;background:#fff}
+.chk.on{background:#173f42;color:#fff}
+.done{display:grid;grid-template-columns:30px 1fr 60px 70px 70px 80px;gap:6px;align-items:center;font-size:15.5px;padding:9px 0;border-top:1px solid #e9dfcb}
+.done b{font-size:17px}.done.h{font-size:12px;font-weight:800;color:#706873;border:0;padding:2px 0}
+.cur{border:3px solid #173f42;background:#fff}
+.cur h2{margin:0;font-size:24px}
+.tri{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:10px;margin-top:10px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.st{border:2px solid #d6cab3;border-radius:12px;padding:10px;background:#fffaf0}
+.st.fatto{border-color:#1d6b3a;background:#eef7f0}.st.att{border-color:#173f42;box-shadow:0 0 0 3px #17404233}
+.st .t{font-size:15px;font-weight:900;color:#173f42}
+.st input{width:100%;font-size:32px;font-weight:800;border:2px solid #706873;border-radius:10px;padding:8px 6px;margin:6px 0;background:#fff;text-align:center;color:#173f42}
+.st input::placeholder{color:#b8aeb9;font-weight:700}
+.st .o{font-size:14px}
+.sug{font-size:14px;line-height:1.4;margin-top:4px}
+.cd{background:#e9f3ee;border-radius:12px;padding:10px 12px;font-size:17px;display:flex;justify-content:space-between;align-items:center;margin:10px 0 4px;gap:8px}
+.cd .big{font-size:28px;font-weight:900;color:#173f42;white-space:nowrap}
+.cd.tardi{background:#fdebd3}.cd.tardi .big{color:#b35c00}
+.next{display:grid;grid-template-columns:30px 1fr 100px 70px;gap:6px;font-size:15.5px;padding:8px 0;border-top:1px solid #e9dfcb;color:#4a4450}
+.card{background:#fffaf0;border:2px solid #d6cab3;border-radius:14px;padding:14px;margin-top:10px;cursor:pointer}
+.card h3{margin:0;font-size:22px}.card .s{font-size:15px;margin-top:4px}
+.stato{position:fixed;left:0;right:0;bottom:0;padding:10px 14px calc(10px + env(safe-area-inset-bottom));font-size:15px;font-weight:700;text-align:center;background:#e9f3ee;border-top:1px solid #9cc5ad}
+.stato.attesa{background:#fdebd3;border-color:#e0b27a}
+.lett{display:grid;grid-template-columns:110px 70px 70px 1fr;gap:6px;padding:9px 0;border-top:1px solid #e9dfcb;font-size:16px;align-items:center}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.form label{font-size:13px;font-weight:800;color:#706873;text-transform:uppercase}
+.form input{width:100%;font-size:24px;font-weight:800;border:2px solid #706873;border-radius:10px;padding:8px;background:#fff;color:#173f42}
+.form .tutta{grid-column:1/-1}
+.avv{background:#fdebd3;border:1px solid #e0b27a;border-radius:12px;padding:10px 12px;margin-top:10px;font-size:15.5px}
+.inizia{font-size:24px;padding:20px}
+@media (max-width:640px){.tri{grid-template-columns:1fr}.done{grid-template-columns:26px 1fr 50px 58px 58px 66px;font-size:14px}.st input{font-size:28px}}
+</style>
+</head><body>
+<div id="app"></div>
+<div id="stato" class="stato" style="display:none"></div>
+<script>
+/* ================================================================
+   PIEDE — Cantina Corte Manzini
+   Il computer manda il piano del piede (gestionale → «Manda all'iPad»),
+   qui si scrivono temperature PRIMA e DOPO ogni aggiunta, i litri messi
+   e le letture dopo lo scarico. Tutto torna da solo nel gestionale.
+   Senza linea salva qui e manda appena torna.
+   ================================================================ */
+const LS=localStorage;
+const K={url:'piede_url',cache:'piede_cache',pend:'piede_pend',oper:'piede_oper',chiusi:'piede_chiusi',ril:'piede_ril_'};
+let elenco=leggi(K.cache,[]);
+let aperto=null, rivedi=null, formLett=null, ultimoInvio='', suonato={};
+function leggi(k,d){ try{ const v=JSON.parse(LS.getItem(k)); return v==null?d:v; }catch(e){ return d; } }
+function scrivi(k,v){ try{ LS.setItem(k,JSON.stringify(v)); }catch(e){} }
+function url(){ return String(LS.getItem(K.url)||'').trim(); }
+function urlCon(q){ const u=url(); return u+(u.indexOf('?')<0?'?':'&')+q; }
+function esc(s){ return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function num(v){ if(v===null||v===undefined)return null; const s=String(v).replace(',','.').trim(); if(s==='')return null; const n=Number(s); return isFinite(n)?n:null; }
+function f1(n,d){ if(n==null||!isFinite(n))return ''; return Number(n).toFixed(d==null?1:d).replace('.',','); }
+function due(n){ return String(n).padStart(2,'0'); }
+function oraDi(d){ return due(d.getHours())+':'+due(d.getMinutes()); }
+function adessoISO(){ const d=new Date(); return d.getFullYear()+'-'+due(d.getMonth()+1)+'-'+due(d.getDate())+'T'+oraDi(d); }
+function chiusi(){ return leggi(K.chiusi,{}); }
+function apriChiudi(k){ const c=chiusi(); c[k]=!c[k]; scrivi(K.chiusi,c); disegna(); }
+
+/* ---------- rilievi: per ogni casella vince l'ultima scritta (t) ---------- */
+function unisci(a,b){
+  if(b===null||b===undefined)return a; if(a===null||a===undefined)return b;
+  if(typeof a!=='object'||typeof b!=='object')return b;
+  if(('t' in a)||('t' in b))return (Number(b.t)||0)>=(Number(a.t)||0)?b:a;
+  const o={}; for(const k in a)o[k]=a[k]; for(const k in b)o[k]=unisci(a[k],b[k]); return o;
+}
+function rilLocale(id){ return leggi(K.ril+id,{}); }
+function rilTot(id){ const x=elenco.find(p=>p.id===id); return unisci((x&&x.rilievi)||{},rilLocale(id)); }
+function metti(path,v,noDraw){
+  if(!aperto)return; const r=rilLocale(aperto); let o=r;
+  for(let i=0;i<path.length-1;i++){ if(!o[path[i]]||typeof o[path[i]]!=='object')o[path[i]]={}; o=o[path[i]]; }
+  const foglia=(v&&typeof v==='object')?Object.assign({},v,{t:Date.now()}):{v:v,t:Date.now()};
+  o[path[path.length-1]]=foglia; scrivi(K.ril+aperto,r);
+  const op=LS.getItem(K.oper); const tot=rilTot(aperto);
+  if(op&&(!tot.operatore||tot.operatore.v!==op)&&path[0]!=='operatore'){ r.operatore={v:op,t:Date.now()}; scrivi(K.ril+aperto,r); }
+  const pd=leggi(K.pend,{}); pd[aperto]=1; scrivi(K.pend,pd);
+  if(!noDraw)disegna(); manda();
+}
+
+/* ---------- linea ---------- */
+let inVolo=false;
+function manda(){
+  const pd=leggi(K.pend,{}), ids=Object.keys(pd); statoBarra();
+  if(!ids.length||inVolo||!url())return;
+  inVolo=true; const id=ids[0];
+  fetch(url(),{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({azione:'rilievi',id:id,rilievi:rilLocale(id)})})
+    .then(r=>r.json()).then(d=>{
+      inVolo=false;
+      if(d&&d.ok){ const x=elenco.find(p=>p.id===id); if(x){ x.rilievi=d.rilievi; scrivi(K.cache,elenco); }
+        scrivi(K.ril+id,unisci(d.rilievi,rilLocale(id)));
+        const p2=leggi(K.pend,{}); delete p2[id]; scrivi(K.pend,p2); ultimoInvio=oraDi(new Date()); statoBarra();
+        if(Object.keys(p2).length)setTimeout(manda,300); }
+      else { statoBarra(d&&d.errore==='parola'?'La parola nell\'indirizzo non è giusta':'Il foglio ha risposto: '+((d&&d.errore)||'errore')); }
+    }).catch(()=>{ inVolo=false; statoBarra(); });
+}
+setInterval(manda,15000);
+window.addEventListener('online',manda);
+function aggiorna(silenzioso){
+  if(!url())return Promise.resolve();
+  return fetch(urlCon('azione=elenco')).then(r=>r.json()).then(d=>{
+    if(!d||!d.ok){ if(!silenzioso)alert(d&&d.errore==='parola'?'La parola segreta nell\'indirizzo non è giusta.':'Il foglio ha risposto male.'); return; }
+    elenco=d.piedi||[]; scrivi(K.cache,elenco);
+    const a=document.activeElement; if(!(a&&/INPUT|SELECT|TEXTAREA/.test(a.tagName)))disegna();
+  }).catch(()=>{ if(!silenzioso)alert('Non riesco a collegarmi. Controlla la linea (hotspot del telefono).'); });
+}
+setInterval(()=>aggiorna(true),40000);
+function statoBarra(msg){
+  const el=document.getElementById('stato'); if(!url()){ el.style.display='none'; return; }
+  const n=Object.keys(leggi(K.pend,{})).length; el.style.display='block';
+  el.className='stato'+(n||msg?' attesa':'');
+  el.textContent=msg?('⚠ '+msg):(n?('⏳ Da mandare — '+(navigator.onLine?'sto provando…':'senza linea, lo mando appena torna')):('✓ Tutto mandato al gestionale'+(ultimoInvio?' · '+ultimoInvio:'')));
+}
+
+/* ---------- calcoli (gli stessi del gestionale) ---------- */
+function isScarico(row){ return String(row.fase||'').toUpperCase()==='SCARICO'; }
+function valore(pi,R,i,k){
+  const row=pi.passi[i], campo={p:'prima',l:'litri',d:'dopo'}[k], fc={p:'tPrima',l:'litri',d:'tempReid'}[k];
+  const pcv=row[campo], mioPC=row.fonte&&row.fonte[fc]==='pc'&&String(pcv??'').trim()!=='';
+  if(mioPC)return num(pcv);
+  const fo=R.passi&&R.passi[row.rid]&&R.passi[row.rid][k];
+  if(fo)return num(fo.v);
+  return num(pcv);
+}
+function fatto(pi,R,i,c){
+  const row=pi.passi[i], fo=R.passi&&R.passi[row.rid]&&R.passi[row.rid].f;
+  if(fo)return !!fo.v;
+  return c.sc?(c.pm!=null):(c.dm!=null);
+}
+function calcola(pi,R){
+  const out=[]; let vol=0,T=null; const d=num(pi.delta)||4;
+  pi.passi.forEach((row,i)=>{
+    const sc=isScarico(row), pct=num(row.pct)||0, tm=num(row.tm)!=null?num(row.tm):num(pi.mosto);
+    let tab=0; if(!sc&&pct)tab=(i===0&&pct===100&&vol===0)?(num(pi.acqua)||0):vol*pct/100;
+    const pm=(i>0)?valore(pi,R,i,'p'):null, lm=sc?null:valore(pi,R,i,'l'), dm=sc?null:valore(pi,R,i,'d');
+    const prima=pm!=null?pm:T, vb=vol, L=lm!=null?lm:tab;
+    let calc;
+    if(sc)calc=prima;
+    else if(i===0||vb<=0)calc=dm!=null?dm:(num(pi.reid)||38);
+    else if(L>0&&prima!=null&&tm!=null)calc=(vb*prima+L*tm)/(vb+L);
+    else calc=prima;
+    const usato=(i>0&&!sc&&dm!=null)?dm:calc;
+    let mx=null; if(i>0&&!sc&&prima!=null&&tm!=null&&vb>0){ const fine=prima-d; mx=fine<=tm?Infinity:vb*d/(fine-tm); }
+    let sug=null; if(i===0)sug=tab; else if(!sc&&tab>0)sug=(mx!=null&&mx!==Infinity)?Math.min(tab,mx):tab;
+    const c={row,i,sc,pct,tm,tab,pm,lm,dm,prima,vb,L,calc,usato,mx,sug,d,volDopo:sc?vol:vol+L};
+    c.fatto=fatto(pi,R,i,c); out.push(c);
+    if(!sc)vol+=L; if(usato!=null)T=usato;
+  });
+  return out;
+}
+function partenza(pi,R){
+  const fo=R.partenza;
+  if(fo&&fo.v&&Number(fo.t)>(Number(pi.partenzaT)||0))return {iso:String(fo.v),dalIpad:true};
+  return {iso:(pi.data||'')+'T'+(pi.ora||'06:20'),dalIpad:false};
+}
+function oraPrevista(pi,R,i){
+  const p=partenza(pi,R), d=new Date(p.iso.length>=16?p.iso:(p.iso.slice(0,10)+'T06:20'));
+  if(isNaN(d))return null; let m=0; for(let j=0;j<=i;j++)m+=num(pi.passi[j].min)||0;
+  return new Date(d.getTime()+m*60000);
+}
+function iniziato(pi,R,cc){ return !!(R.partenza&&R.partenza.v)||cc.some(c=>c.fatto)||cc.some(c=>c.pm!=null||c.dm!=null||c.lm!=null&&c.i>0); }
+
+/* ---------- schermate ---------- */
+function disegna(){
+  const app=document.getElementById('app');
+  if(!url()){ app.innerHTML=schermataIndirizzo(); statoBarra(); return; }
+  const pi=aperto&&(elenco.find(p=>p.id===aperto)||{}).piano;
+  if(!pi){ aperto=null; app.innerHTML=schermataElenco(); statoBarra(); return; }
+  app.innerHTML=schermataPiede(pi); statoBarra(); aggiornaConto(); tieniAcceso();
+}
+function schermataIndirizzo(){
+  return `<div class="top"><h1>🧫 Piede · primo collegamento</h1></div>
+  <div class="box"><div style="font-size:17px;line-height:1.5">Incolla qui l'indirizzo dello script <b>«Piede»</b>: lo stesso che hai incollato nel gestionale. Finisce con <b>/exec?k=</b> e la tua parola.</div>
+  <input id="uin" style="width:100%;font-size:17px;padding:12px;border:2px solid #706873;border-radius:10px;margin-top:10px" placeholder="https://script.google.com/macros/s/.../exec?k=...">
+  <button class="btn" onclick="salvaIndirizzo()">SALVA E COLLEGA</button></div>`;
+}
+function salvaIndirizzo(){
+  const v=String(document.getElementById('uin').value||'').trim();
+  if(!/^https:\/\/script\.google\.com\//.test(v)){ alert('L\'indirizzo deve cominciare con https://script.google.com/'); return; }
+  LS.setItem(K.url,v); aggiorna(false).then(disegna);
+}
+function cambiaIndirizzo(){
+  const v=prompt('Indirizzo dello script «Piede»:',url()); if(v==null)return;
+  if(v.trim()&&!/^https:\/\/script\.google\.com\//.test(v.trim())){ alert('L\'indirizzo deve cominciare con https://script.google.com/'); return; }
+  LS.setItem(K.url,v.trim()); aggiorna(false).then(disegna);
+}
+function statoPiede(x){
+  const pi=x.piano, R=rilTot(x.id), cc=calcola(pi,R), n=cc.filter(c=>c.fatto).length;
+  if(R.fine&&R.fine.v)return 'finito';
+  if(!iniziato(pi,R,cc))return 'da iniziare · ore previste dalle '+esc(pi.ora||'');
+  if(n>=cc.length)return 'scaricato · letture nella '+esc(pi.vasca);
+  const p=partenza(pi,R); return 'partito alle '+esc(p.iso.slice(11,16))+' · passaggio '+(n+1)+' di '+cc.length;
+}
+function schermataElenco(){
+  const att=elenco.filter(x=>x.piano&&x.piano.attivo&&!(rilTot(x.id).fine&&rilTot(x.id).fine.v));
+  const fin=elenco.filter(x=>x.piano&&x.piano.attivo&&rilTot(x.id).fine&&rilTot(x.id).fine.v);
+  const card=x=>`<div class="card" onclick="apri('${esc(x.id)}')"><h3>🧫 ${esc(x.piano.vasca)}</h3>
+    <div class="s"><b>${esc(x.piano.nome||'')}</b>${x.piano.tabella?' · '+esc(x.piano.tabella):''}</div>
+    <div class="s mut">${x.piano.data?esc(x.piano.data.split('-').reverse().join('/'))+' · ':''}${statoPiede(x)}</div></div>`;
+  return `<div class="top"><h1>🧫 Piedi in corso</h1><span style="margin-left:auto;display:flex;gap:8px"><button onclick="aggiorna(false)">⟳ Aggiorna</button><button onclick="cambiaIndirizzo()">⚙</button></span></div>
+    ${att.length?att.map(card).join(''):'<div class="box" style="font-size:17px;line-height:1.5">Nessun piede in corso.<br><span class="mut">Nel gestionale apri la scheda → <b>Piede</b> → <b>📱 Manda questo piede all\'iPad</b>, poi qui premi ⟳ Aggiorna.</span></div>'}
+    ${fin.length?'<div class="box"><div class="lbl">Finiti</div></div>'+fin.map(card).join(''):''}`;
+}
+function apri(id){ aperto=id; rivedi=null; formLett=null; window.scrollTo(0,0); disegna(); }
+function chiudiPiede(){ aperto=null; rivedi=null; formLett=null; rilasciaAcceso(); disegna(); window.scrollTo(0,0); }
+
+function sezione(k,titolo,corpo,aperta){
+  const c=chiusi(), chiusa=c[k]!==undefined?c[k]:!aperta;
+  return `<div class="box"><div class="lbl" onclick="apriChiudi('${k}')"><span>${titolo}</span><span class="fr">${chiusa?'▸':'▾'}</span></div>${chiusa?'':corpo}</div>`;
+}
+function schermataPiede(pi){
+  const R=rilTot(aperto), cc=calcola(pi,R), cur=cc.find(c=>!c.fatto), parti=iniziato(pi,R,cc);
+  const p=partenza(pi,R), op=LS.getItem(K.oper)||((R.operatore&&R.operatore.v)||'');
+  const ops=(pi.operatori||[]).length?pi.operatori:['STEFANO','MAIKOL'];
+  const testa=`<div class="top"><button onclick="chiudiPiede()">◀</button><div><h1>🧫 Piede ${esc(pi.vasca)}</h1>
+    <div class="s">${esc(pi.nome||'')}${pi.tabella?' · '+esc(pi.tabella):''} · ${f1(num(pi.hl),2)} hl · mosto ${pi.mosto!=null?f1(num(pi.mosto))+' °C':'—'} · calo max ${f1(num(pi.delta))} °C</div></div>
+    <div class="pill">${parti?'PARTITO ALLE '+esc(p.iso.slice(11,16)):'DA INIZIARE'}<br><select onchange="scegliOperatore(this.value)"><option value="">chi sei?</option>${ops.map(o=>`<option ${String(o).toUpperCase()===String(op).toUpperCase()?'selected':''}>${esc(String(o).toUpperCase())}</option>`).join('')}</select></div></div>`;
+  let h=testa;
+  if(!parti)h+=`<div class="box"><button class="btn inizia" onclick="inizia()">▶ INIZIA PIEDE ADESSO</button>
+    <div class="sug mut" style="text-align:center">Tutte le ore previste partono da quando premi. Adesso il piano dice partenza alle <b>${esc(pi.ora||'')}</b>.</div></div>`;
+  else h+=`<div class="box" style="background:#e9f3ee;border-color:#9cc5ad;font-size:15.5px;display:flex;align-items:center;gap:10px;flex-wrap:wrap">▶ Partito alle <b>${esc(p.iso.slice(11,16))}</b>: tutte le ore previste partono da lì.
+    <span style="margin-left:auto">cambia <input type="time" value="${esc(p.iso.slice(11,16))}" onchange="cambiaPartenza(this.value)" style="font-size:17px;font-weight:800;padding:4px 6px;border-radius:8px;border:2px solid #706873"></span></div>`;
+  // da pesare
+  const pes=(pi.prodotti||[]).map((x,j)=>{ const on=!!(R.pesati&&R.pesati[x.nome]&&R.pesati[x.nome].v);
+    return `<div><b>${esc(x.nome)}</b> <span class="mut">${esc(String(x.ghl).replace('.',','))} g/hl</span></div><b>${esc(x.qta)}</b><div class="chk ${on?'on':''}" onclick="pesato(${j},${on?'false':'true'})">${on?'✓':''}</div>`; }).join('');
+  if(pes){ const tutti=(pi.prodotti||[]).every(x=>R.pesati&&R.pesati[x.nome]&&R.pesati[x.nome].v);
+    h+=sezione('pesare','Da pesare — tocca quando hai pesato'+(tutti?' <span class="ok">✓ tutto pesato</span>':''),`<div class="pes">${pes}</div>`,!tutti); }
+  // fatti
+  const fatti=cc.filter(c=>c.fatto);
+  if(fatti.length)h+=sezione('fatti','Passaggi fatti — tocca per correggere',`<div class="done h"><span>N.</span><span>Fase</span><span>Ora prev.</span><span>Prima</span><span>Litri</span><span>Dopo</span></div>`+
+    fatti.map(c=>{ const o=oraPrevista(pi,R,c.i), calo=(c.dm!=null&&c.prima!=null&&c.i>0)?c.prima-c.dm:null;
+      return `<div class="done" onclick="rivedi=${c.i};disegna();window.scrollTo(0,document.getElementById('passo').offsetTop-10)"><b>${c.i+1}</b><span>${esc(c.row.fase)}${c.lm!=null&&c.sug!=null&&Math.abs(c.lm-c.sug)>0.05&&c.i>0?' <span class="warn" style="font-size:12.5px">✎ litri tuoi</span>':''}</span><span>${o?oraDi(o):''}</span>
+      <b>${c.i===0||c.sc?'—':(c.pm!=null?f1(c.pm)+'°':'')}</b><b>${c.sc?'—':f1(c.L)}</b><span><b>${c.sc?(c.pm!=null?f1(c.pm)+'°':''):(c.dm!=null?f1(c.dm)+'°':'')}</b>${calo!=null?` <span class="${calo>10?'bad':calo>c.d+0.05?'warn':'ok'}" style="font-size:13px">${calo>0?'−':'+'}${f1(Math.abs(calo))}</span>`:''}</span></div>`; }).join(''),true);
+  // passaggio in corso (o da correggere)
+  const c=rivedi!=null?cc[rivedi]:cur;
+  if(c)h+=cartaPasso(pi,R,cc,c);
+  // prossimi
+  const prossimi=cc.filter(x=>!x.fatto&&(!c||x.i!==c.i));
+  if(prossimi.length)h+=sezione('prossimi','Prossimi passaggi',prossimi.map(x=>{ const o=oraPrevista(pi,R,x.i);
+    return `<div class="next"><b>${x.i+1}</b><span>${esc(x.row.fase)}${x.pct&&x.i>0?' '+f1(x.pct,0)+' %':''}${x.sc?' nella '+esc(pi.vasca):''}</span><span>${x.sc?'':(x.sug!=null?'~ '+f1(x.sug)+' L':'')}</span><span><b>${o?oraDi(o):''}</b></span></div>`; }).join(''),true);
+  // letture
+  h+=boxLetture(pi,R,cc);
+  if(!cur)h+=`<button class="btn g" style="margin-top:14px" onclick="fine()">FINE PIEDE</button>`;
+  return h;
+}
+function cartaPasso(pi,R,cc,c){
+  const i=c.i, o=oraPrevista(pi,R,i), rid=c.row.rid, corr=rivedi!=null;
+  const nx=cc.find(x=>!x.fatto&&x.i>i);
+  const tit=`<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap"><h2>${i+1} · ${esc(c.row.fase)}</h2>
+    <span class="mut">passaggio ${i+1} di ${cc.length}${c.pct&&i>0&&!c.sc?' · '+f1(c.pct,0)+' % del volume':''}${o?' · ora prevista <b>'+oraDi(o)+'</b>':''}</span></div>${c.row.op?'<div class="mut" style="margin-top:2px">'+esc(c.row.op)+'</div>':''}`;
+  const inp=(k,v,ph)=>`<input inputmode="decimal" value="${v!=null?f1(v,k==='l'?1:1):''}" placeholder="${esc(ph||'')}" onchange="scriviValore('${rid}','${k}',this.value)">`;
+  let corpo='';
+  if(i===0){
+    corpo=`<div class="duo"><div class="st ${c.lm!=null?'fatto':''}"><div class="t">LITRI ACQUA</div><input inputmode="decimal" value="${f1(c.lm!=null?c.lm:c.sug)}" onchange="scriviValore('${rid}','l',this.value)"><div class="o mut">dal piano ${f1(num(pi.acqua))} L</div></div>
+      <div class="st ${c.dm!=null?'fatto':'att'}"><div class="t">TEMP. ACQUA</div>${inp('d',c.dm,f1(num(pi.reid))+'°')}<div class="o mut">reidratatore ${f1(num(pi.reid))} °C</div></div></div>
+      <button class="btn" onclick="avanti('${rid}',${i},${f1(c.sug).replace(',','.')||0})">${corr?'FATTO · CHIUDI':'AVANTI ▶'}</button>`;
+  } else if(c.sc){
+    corpo=`<div class="duo"><div class="st ${c.pm!=null?'fatto':'att'}"><div class="t">TEMP. ALLO SCARICO</div>${inp('p',c.pm,c.prima!=null?f1(c.prima)+'°':'°C')}<div class="o mut">piede di <b>${f1(c.vb)} L</b></div></div>
+      <div class="st"><div class="t">DOVE</div><div style="font-size:22px;font-weight:900;margin:12px 0">${esc(pi.vasca)}</div></div></div>
+      <button class="btn" onclick="segnaFatto('${rid}',true)">${corr?'FATTO · CHIUDI':'SCARICATO ▶'}</button>`;
+  } else if(!(c.tab>0)){
+    corpo=`<div class="duo"><div class="st ${c.dm!=null?'fatto':'att'}"><div class="t">TEMPERATURA <span class="mut" style="font-weight:600">(se la misuri)</span></div>${inp('d',c.dm,'°C')}</div><div></div></div>
+      <button class="btn" onclick="segnaFatto('${rid}',true)">${corr?'FATTO · CHIUDI':'FATTO ▶'}</button>`;
+  } else {
+    const litriMostra=c.lm!=null?c.lm:c.sug, limita=c.mx!=null&&c.mx!==Infinity&&c.mx<c.tab-0.05;
+    const prev=(c.prima!=null&&c.tm!=null&&litriMostra>0&&c.vb>0)?(c.vb*c.prima+litriMostra*c.tm)/(c.vb+litriMostra):null;
+    const calo=(c.dm!=null&&c.prima!=null)?c.prima-c.dm:null;
+    corpo=`<div class="tri">
+      <div class="st ${c.pm!=null?'fatto':(c.lm==null?'att':'')}"><div class="t">① PRIMA ${c.pm!=null?'✓':''}</div><div class="o mut">temperatura piede</div>${inp('p',c.pm,c.prima!=null?f1(c.prima)+'°':'°C')}<div class="o">${c.pm==null&&c.prima!=null?'<span class="mut">se non la scrivi uso '+f1(c.prima)+'° (calcolata)</span>':''}</div></div>
+      <div class="st ${c.lm!=null?'fatto':(c.pm!=null?'att':'')}"><div class="t">② AGGIUNGI MOSTO ${c.lm!=null?'✓':''}</div><div class="o mut">litri da mettere</div>
+        <input inputmode="decimal" value="${f1(litriMostra)}" onchange="scriviValore('${rid}','l',this.value)">
+        <div class="sug">Tabella: <b>${f1(c.tab)} L</b>${c.pct?' ('+f1(c.pct,0)+' %)':''}.${limita?`<br>Con il piede a <b>${f1(c.prima)}°</b> per non calare più di ${f1(c.d)}° puoi mettere <b>al massimo ${f1(c.mx)} L</b>.`:''}<br><span class="mut">Tocca il numero per cambiarlo.</span></div>
+        ${c.lm==null?`<button class="btn" onclick="aggiunto('${rid}',${f1(litriMostra).replace(',','.')})">FATTO · AGGIUNTO</button>`:''}</div>
+      <div class="st ${c.dm!=null?'fatto':(c.lm!=null?'att':'')}"><div class="t">③ DOPO ${c.dm!=null?'✓':''}</div><div class="o mut">dopo aver mescolato</div>${inp('d',c.dm,'°C')}
+        <div class="o">${prev!=null?'previsto <b>'+f1(prev)+'°</b><br>':''}${calo!=null?`calo <b class="${calo>10?'bad':calo>c.d+0.05?'warn':'ok'}">${calo>0?'−':'+'}${f1(Math.abs(calo))}</b>`:(prev!=null&&c.prima!=null?'calo −'+f1(c.prima-prev):'')}</div></div></div>
+      ${corr?`<button class="btn" onclick="rivedi=null;disegna()">FATTO · CHIUDI</button>`:''}`;
+  }
+  let conto='';
+  if(!corr){ const target=c.fatto?nx:c; if(target){ const oo=oraPrevista(pi,R,target.i); if(oo)conto=`<div class="cd" id="conto" data-t="${oo.getTime()}" data-n="${target.i+1}"><span>${target.i===c.i?'Questo passaggio':'Prossima aggiunta ('+(target.i+1)+')'} alle <b>${oraDi(oo)}</b></span><span class="big" id="contoN"></span></div>`; } }
+  const fine=c.volDopo!=null&&!c.sc?`<div class="sug mut">Volume dopo: <b>${f1(c.volDopo)} L</b> · fine prevista con questo ritmo: <b>${f1(cc.filter(x=>!x.sc).reduce((a,x)=>a+(x.lm!=null?x.lm:(x.fatto?x.L:(x.sug!=null?x.sug:x.tab))),0))} L</b></div>`:'';
+  return `<div class="box cur" id="passo">${corr?'<div class="avv" style="margin:0 0 8px">✎ Stai correggendo un passaggio già fatto.</div>':''}${tit}${corpo}${conto}${fine}</div>`;
+}
+function boxLetture(pi,R,cc){
+  const tutte={}; (pi.letture||[]).forEach(e=>{ tutte[e.id]=e; });
+  Object.keys(R.letture||{}).forEach(id=>{ const e=R.letture[id]; if(!tutte[id]||(Number(e.t)||0)>=(Number(tutte[id].t)||0))tutte[id]=Object.assign({id},e); });
+  const l=Object.values(tutte).filter(e=>!e.del).sort((a,b)=>String(a.dt).localeCompare(String(b.dt)));
+  const scaricato=cc.length&&cc[cc.length-1].sc&&cc[cc.length-1].fatto;
+  let h=`<div class="box" ${scaricato?'style="border:3px solid #173f42;background:#fff"':''}><div class="lbl"><span>Dopo lo scarico — letture nella ${esc(pi.vasca)}</span></div>`;
+  if(formLett){ const e=formLett;
+    h+=`<div class="form" style="margin-top:8px"><div><label>Temp. °C</label><input id="fT" inputmode="decimal" value="${esc(String(e.temp??'').replace('.',','))}"></div>
+      <div><label>Babo</label><input id="fB" inputmode="decimal" value="${esc(String(e.babo??'').replace('.',','))}"></div>
+      <div class="tutta"><label>Nota</label><input id="fN" style="font-size:19px" value="${esc(e.note||'')}"></div>
+      <div class="tutta"><label>Data e ora</label><input id="fD" type="datetime-local" style="font-size:19px" value="${esc(e.dt||adessoISO())}"></div></div>
+      <div class="duo"><button class="btn" onclick="salvaLettura()">SALVA LETTURA</button><button class="btn g" onclick="formLett=null;disegna()">Annulla</button></div>
+      ${e.id&&!e.nuova?`<button class="btn r" onclick="togliLettura()">Elimina questa lettura</button>`:''}`;
+  } else {
+    h+=l.length?l.map(e=>`<div class="lett" onclick='modLettura(${JSON.stringify(e.id)})'><b>${esc(String(e.dt||'').slice(8,10)+'/'+String(e.dt||'').slice(5,7)+' '+String(e.dt||'').slice(11,16))}</b><b>${e.temp!==''&&e.temp!=null?esc(String(e.temp).replace('.',','))+'°':''}</b><b>${e.babo!==''&&e.babo!=null?esc(String(e.babo).replace('.',','))+' Bé':''}</b><span>${esc(e.note||'')}</span></div>`).join(''):`<div class="sug mut" style="font-size:15px">${scaricato?'Scrivi le letture del piede nella vasca: l\'ora la prende da sola.':'Si usa dopo lo SCARICO: ogni lettura prende l\'ora da sola.'}</div>`;
+    h+=`<button class="btn" onclick="nuovaLettura()">+ LETTURA (temp · Babo · nota)</button>`;
+  }
+  return h+'</div>';
+}
+
+/* ---------- azioni ---------- */
+function scegliOperatore(v){ if(v)LS.setItem(K.oper,v); else LS.removeItem(K.oper); if(v)metti(['operatore'],v); else disegna(); }
+function inizia(){ sbloccaSuono(); metti(['partenza'],adessoISO()); }
+function cambiaPartenza(hhmm){ if(!/^\d\d:\d\d$/.test(hhmm))return; const pi=(elenco.find(p=>p.id===aperto)||{}).piano; const p=partenza(pi,rilTot(aperto));
+  metti(['partenza'],p.iso.slice(0,10)+'T'+hhmm); }
+function pesato(j,on){ sbloccaSuono(); const pi=(elenco.find(p=>p.id===aperto)||{}).piano, x=pi&&(pi.prodotti||[])[j]; if(x)metti(['pesati',x.nome],!!on); }
+function scriviValore(rid,k,v){
+  sbloccaSuono(); const s=String(v||'').replace(',','.').trim();
+  if(s!==''&&num(s)==null){ alert('Scrivi solo il numero, per esempio 35,7'); disegna(); return; }
+  const pi=(elenco.find(p=>p.id===aperto)||{}).piano, R=rilTot(aperto), cc=calcola(pi,R), c=cc.find(x=>x.row.rid===rid);
+  /* scrivi il DOPO senza aver premuto «aggiunto»: segno i litri che vedevi */
+  if(k==='d'&&c&&c.i>0&&!c.sc&&c.lm==null&&c.sug!=null&&s!=='')metti(['passi',rid,'l'],f1(c.sug).replace(',','.'),true);
+  if(!R.partenza&&!cc.some(x=>x.fatto))metti(['partenza'],adessoISO(),true);
+  metti(['passi',rid,k],s);
+}
+function aggiunto(rid,l){ sbloccaSuono(); metti(['passi',rid,'l'],String(l)); }
+function avanti(rid,i,acqua){
+  const R=rilTot(aperto), fo=R.passi&&R.passi[rid];
+  if(!(fo&&fo.l))metti(['passi',rid,'l'],String(acqua),true);
+  if(!R.partenza)metti(['partenza'],adessoISO(),true);
+  segnaFatto(rid,true);
+}
+function segnaFatto(rid,v){ sbloccaSuono(); rivedi=null; metti(['passi',rid,'f'],!!v); window.scrollTo(0,0); }
+function nuovaLettura(){ formLett={id:'L'+Date.now()+Math.random().toString(16).slice(2,6),dt:adessoISO(),temp:'',babo:'',note:'',nuova:true}; disegna(); setTimeout(()=>{ const x=document.getElementById('fT'); if(x)x.focus(); },50); }
+function modLettura(id){
+  const pi=(elenco.find(p=>p.id===aperto)||{}).piano, R=rilTot(aperto);
+  let e=(R.letture&&R.letture[id])||(pi.letture||[]).find(x=>x.id===id); if(!e)return;
+  formLett=Object.assign({id},e,{nuova:false}); disegna();
+}
+function salvaLettura(){
+  const g=id=>String(document.getElementById(id).value||'').trim();
+  const T=g('fT').replace(',','.'), B=g('fB').replace(',','.');
+  if((T&&num(T)==null)||(B&&num(B)==null)){ alert('Temperatura e Babo: scrivi solo il numero.'); return; }
+  const e=formLett; formLett=null;
+  metti(['letture',e.id],{dt:g('fD')||adessoISO(),temp:T,babo:B,note:g('fN').toUpperCase(),del:false});
+}
+function togliLettura(){ if(!confirm('Elimino questa lettura?'))return; const e=formLett; formLett=null; metti(['letture',e.id],{dt:e.dt||'',temp:e.temp||'',babo:e.babo||'',note:e.note||'',del:true}); }
+function fine(){ if(!confirm('Finito il piede?\n\nI dati restano nel gestionale. Le letture le puoi ancora aggiungere riaprendolo.'))return; metti(['fine'],true,true); chiudiPiede(); }
+
+/* ---------- conto alla rovescia, suono e schermo acceso ---------- */
+let audio=null;
+function sbloccaSuono(){ try{ if(!audio){ const A=window.AudioContext||window.webkitAudioContext; if(A)audio=new A(); } if(audio&&audio.state==='suspended')audio.resume(); }catch(e){} }
+function bip(){ try{ if(!audio)return; [0,0.35,0.7].forEach(s=>{ const o=audio.createOscillator(), g=audio.createGain(); o.frequency.value=880; o.connect(g); g.connect(audio.destination);
+  g.gain.setValueAtTime(0.0001,audio.currentTime+s); g.gain.exponentialRampToValueAtTime(0.5,audio.currentTime+s+0.02); g.gain.exponentialRampToValueAtTime(0.0001,audio.currentTime+s+0.25);
+  o.start(audio.currentTime+s); o.stop(audio.currentTime+s+0.3); }); if(navigator.vibrate)navigator.vibrate([300,150,300]); }catch(e){} }
+function aggiornaConto(){
+  const el=document.getElementById('conto'), n=document.getElementById('contoN'); if(!el||!n)return;
+  const t=Number(el.dataset.t), m=Math.round((t-Date.now())/60000);
+  if(m>0){ n.textContent='⏱ tra '+(m>=60?Math.floor(m/60)+' h '+due(m%60):m+' min'); el.classList.remove('tardi'); }
+  else if(m===0){ n.textContent='⏱ ADESSO'; el.classList.add('tardi'); }
+  else { n.textContent='in ritardo '+(-m)+' min'; el.classList.add('tardi'); }
+  const chiave=aperto+'|'+el.dataset.n; if(m<=0&&m>-3&&!suonato[chiave]){ suonato[chiave]=1; bip(); }
+}
+setInterval(aggiornaConto,15000);
+let blocco=null;
+async function tieniAcceso(){ try{ if('wakeLock' in navigator&&!blocco&&document.visibilityState==='visible'){ blocco=await navigator.wakeLock.request('screen'); blocco.addEventListener('release',()=>{ blocco=null; }); } }catch(e){} }
+function rilasciaAcceso(){ try{ if(blocco)blocco.release(); }catch(e){} blocco=null; }
+document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible'){ if(aperto)tieniAcceso(); aggiorna(true); manda(); aggiornaConto(); } });
+document.addEventListener('touchstart',sbloccaSuono,{once:true});
+
+disegna(); aggiorna(true); manda();
+</script>
+</body></html>
