@@ -1,11 +1,1 @@
-function doGet(e) {
-  var p = PropertiesService.getScriptProperties();
-  var c = String((e && e.parameter && e.parameter.comando) || '').toLowerCase();
-  if (c === 'nascondi' || c === 'mostra') {
-    p.setProperty('comando', JSON.stringify({ c: c, t: Date.now() }));
-    return ContentService.createTextOutput('Comando inviato: ' + c);
-  }
-  return ContentService
-    .createTextOutput(p.getProperty('comando') || '{"c":"","t":1}')
-    .setMimeType(ContentService.MimeType.JSON);
-}
+
